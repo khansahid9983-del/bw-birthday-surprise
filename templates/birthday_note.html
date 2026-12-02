@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mere Bachhe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 36px;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+      color: #2b1d24;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Emojis Background */
+    .emoji-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .falling-emoji {
+      position: absolute;
+      top: -50px;
+      opacity: 0.85;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-8vh) rotate(0deg);
+        opacity: 0.92;
+      }
+      100% {
+        transform: translateY(108vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* Main Text Card */
+    .note-card {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 26px;
+      padding: 42px 34px 44px;
+      box-shadow: 0 18px 45px rgba(220, 100, 140, 0.18);
+      text-align: center;
+      border: 2px solid #ffe1e9;
+      margin-bottom: 28px;
+    }
+
+    .card-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #d6336c;
+      margin: 0 0 16px;
+    }
+
+    .note-text {
+      font-size: 1.12rem;
+      line-height: 1.9;
+      letter-spacing: 0.01em;
+      font-weight: 400;
+      margin: 0;
+      color: #2b1d24;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 12 Big Stars Around Text */
+    .big-star {
+      position: absolute;
+      font-size: 2.3rem;
+      line-height: 1;
+      color: #ff9f1c;
+      filter: drop-shadow(0 3px 8px rgba(255, 159, 28, 0.35));
+      z-index: 3;
+      pointer-events: none;
+      animation: twinkle 2.2s infinite ease-in-out alternate;
+    }
+
+    .star-1  { top: -20px;  left: 16px;   animation-delay: 0s; }
+    .star-2  { top: -24px;  left: 26%;   animation-delay: 0.2s; }
+    .star-3  { top: -24px;  right: 26%;  animation-delay: 0.4s; }
+    .star-4  { top: -20px;  right: 16px;  animation-delay: 0.6s; }
+    .star-5  { top: 24%;    left: -24px;  animation-delay: 0.8s; }
+    .star-6  { top: 24%;    right: -24px; animation-delay: 1.0s; }
+    .star-7  { bottom: 24%; left: -24px;  animation-delay: 1.2s; }
+    .star-8  { bottom: 24%; right: -24px; animation-delay: 1.4s; }
+    .star-9  { bottom: -20px; left: 16px;  animation-delay: 1.6s; }
+    .star-10 { bottom: -24px; left: 28%;  animation-delay: 1.8s; }
+    .star-11 { bottom: -24px; right: 28%; animation-delay: 2.0s; }
+    .star-12 { bottom: -20px; right: 16px; animation-delay: 2.2s; }
+
+    @keyframes twinkle {
+      0% {
+        transform: scale(0.95) rotate(-8deg);
+      }
+      100% {
+        transform: scale(1.22) rotate(12deg);
+      }
+    }
+
+    /* 2 Big Teddies Near Text */
+    .big-teddy {
+      position: absolute;
+      font-size: 4.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .teddy-left {
+      bottom: -38px;
+      left: -22px;
+      animation: floatTeddyLeft 3s ease-in-out infinite alternate;
+    }
+
+    .teddy-right {
+      bottom: -38px;
+      right: -22px;
+      animation: floatTeddyRight 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatTeddyLeft {
+      0% { transform: translateY(0) rotate(-4deg); }
+      100% { transform: translateY(-9px) rotate(6deg); }
+    }
+
+    @keyframes floatTeddyRight {
+      0% { transform: translateY(0) rotate(4deg); }
+      100% { transform: translateY(-9px) rotate(-6deg); }
+    }
+
+    /* Action Buttons */
+    .nav-actions {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ff6b8b;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.98rem;
+      padding: 11px 24px;
+      border-radius: 30px;
+      box-shadow: 0 6px 18px rgba(255, 107, 139, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: #ff4770;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(255, 107, 139, 0.45);
+    }
+
+    @media (max-width: 640px) {
+      .note-card {
+        padding: 34px 20px 42px;
+      }
+      .card-heading {
+        font-size: 2.1rem;
+      }
+      .note-text {
+        font-size: 1.02rem;
+        line-height: 1.8;
+      }
+      .big-star {
+        font-size: 1.7rem;
+      }
+      .big-teddy {
+        font-size: 3.3rem;
+        bottom: -28px;
+      }
+      .teddy-left {
+        left: -10px;
+      }
+      .teddy-right {
+        right: -10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Continuously Falling Background Emojis -->
+  <div class="emoji-container" id="emojiContainer"></div>
+
+  <div class="note-card">
+    <!-- 12 Big Stars Around Text -->
+    <span class="big-star star-1">⭐</span>
+    <span class="big-star star-2">🌟</span>
+    <span class="big-star star-3">⭐</span>
+    <span class="big-star star-4">🌟</span>
+    <span class="big-star star-5">⭐</span>
+    <span class="big-star star-6">🌟</span>
+    <span class="big-star star-7">⭐</span>
+    <span class="big-star star-8">🌟</span>
+    <span class="big-star star-9">⭐</span>
+    <span class="big-star star-10">🌟</span>
+    <span class="big-star star-11">⭐</span>
+    <span class="big-star star-12">🌟</span>
+
+    <h1 class="card-heading">Happy Birthday Mere Bachhe 🎂💖</h1>
+    <p class="note-text">
+      Happy Birthday mere bachhe ☺️🥰 mera bachha hamesha hamesha ase hi hasta khelta rahe ☺️❤️ or tujhe Jo bi teri life me chahiye tujhe sab mile ☺️❤️🥰 tere ko pta h ase bol ke me mera kam Krva rha hu 😊 kyu ki tuje to me bi chahiye na 😌 pr me to mere bachhe ke sath hamesha hi rehta hu 😊 aaj mere sath mere bachhe ka 3rd birthday h to mera bachha aaj pura 3 saal ka ho gya h ☺️. Tu dire dire bda hora h pr mujhe to mera vo hi pagal sa chotu sa chuja hi pasand h 😊☺️ to ab ak promise aap kro mujhse ki tu hamesha mera chotu sa pyara sa chiku hi rahega 😊😍 or hamesha meri godi me suta rhega ☺️ or hamesha mere pass rhega ☺️🥰 ak bar fir se happy birthday mere bachhe ☺️🥰 and I love you very very much 🥰😍
+    </p>
+
+    <!-- 2 Big Teddies Near Text -->
+    <div class="big-teddy teddy-left">🧸</div>
+    <div class="big-teddy teddy-right">🧸</div>
+  </div>
+
+  <div class="nav-actions">
+    <a href="/promises" class="back-btn">← Back to Promises</a>
+    <a href="/cake-surprise" class="back-btn">Next →</a>
+  </div>
+
+  <script>
+    const emojis = ['✨', '💖', '🌸', '🥰', '🧸', '💫', '💕', '🎂', '❤️'];
+    const container = document.getElementById('emojiContainer');
+
+    for (let i = 0; i < 28; i++) {
+      const emojiDiv = document.createElement('div');
+      emojiDiv.className = 'falling-emoji';
+      emojiDiv.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      emojiDiv.style.left = Math.random() * 96 + 'vw';
+      emojiDiv.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      emojiDiv.style.animationDelay = -(Math.random() * 6) + 's';
+      emojiDiv.style.fontSize = (Math.random() * 14 + 22) + 'px';
+      container.appendChild(emojiDiv);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promise 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+      color: #2b1d24;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Emojis Container */
+    .emoji-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .falling-emoji {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* Card Layout */
+    .promise-card {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 32px 26px 28px;
+      box-shadow: 0 16px 40px rgba(220, 100, 140, 0.15);
+      text-align: center;
+      border: 2px solid #ffe1e9;
+      margin-bottom: 24px;
+    }
+
+    /* Corner Star Badges */
+    .corner-star {
+      position: absolute;
+      font-size: 28px;
+      filter: drop-shadow(0 2px 4px rgba(255, 182, 193, 0.6));
+      animation: pulseStar 2s infinite ease-in-out alternate;
+    }
+    .star-top-left { top: -14px; left: -14px; }
+    .star-top-right { top: -14px; right: -14px; }
+    .star-bottom-left { bottom: -14px; left: -14px; }
+    .star-bottom-right { bottom: -14px; right: -14px; }
+
+    @keyframes pulseStar {
+      0% { transform: scale(1) rotate(-5deg); }
+      100% { transform: scale(1.25) rotate(15deg); }
+    }
+
+    /* Image Styling */
+    .promise-card img {
+      width: 100%;
+      max-width: 460px;
+      max-height: 310px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border: 3px solid #fff;
+    }
+
+    /* Text Styling */
+    .promise-text {
+      font-size: 1.12rem;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+      font-weight: 400;
+      margin: 0;
+      color: #2b1d24;
+    }
+
+    /* Cute Teddy Decor */
+    .teddy-decor {
+      position: absolute;
+      bottom: -35px;
+      right: 15px;
+      font-size: 65px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+      z-index: 3;
+      animation: floatTeddy 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatTeddy {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-8px) rotate(6deg); }
+    }
+
+    /* Back Button Styling */
+    .back-btn {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ff6b8b;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.98rem;
+      padding: 10px 22px;
+      border-radius: 30px;
+      box-shadow: 0 6px 18px rgba(255, 107, 139, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: #ff4770;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(255, 107, 139, 0.45);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .promise-card { padding: 26px 18px 24px; }
+      .teddy-decor { font-size: 50px; bottom: -28px; right: 10px; }
+      .corner-star { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Falling Emojis -->
+  <div class="emoji-container" id="emojiContainer"></div>
+
+  <div class="promise-card">
+    <!-- Corner Stars -->
+    <span class="corner-star star-top-left">⭐</span>
+    <span class="corner-star star-top-right">✨</span>
+    <span class="corner-star star-bottom-left">✨</span>
+    <span class="corner-star star-bottom-right">⭐</span>
+
+    <img src="/assets/images/promise3.jpeg" alt="Promise 3" />
+    <p class="promise-text">
+      3rd promise h I LOVE YOU . chaye ye duniya rahe ya na rahe pr me tujhe pyar krta hu ye sach koi nhi badal sakta mere bachhe 😊. so last bar I LOVE YOU VERY VERY VERY VERY VERY MUCH MERE GUDDE 😊💕
+    </p>
+
+    <!-- Big Cute Teddy -->
+    <div class="teddy-decor">🧸</div>
+  </div>
+
+  <!-- Back Button -->
+  <a href="/promises" class="back-btn">← Back to Promises</a>
+
+  <script>
+    // Script to generate falling emojis dynamically
+    const emojis = ['✨', '💖', '🌸', '🥰', '🧸', '💫', '💕'];
+    const container = document.getElementById('emojiContainer');
+
+    for (let i = 0; i < 22; i++) {
+      const emojiDiv = document.createElement('div');
+      emojiDiv.className = 'falling-emoji';
+      emojiDiv.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      emojiDiv.style.left = Math.random() * 100 + 'vw';
+      emojiDiv.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      emojiDiv.style.animationDelay = (Math.random() * 5) + 's';
+      emojiDiv.style.fontSize = (Math.random() * 14 + 20) + 'px';
+      container.appendChild(emojiDiv);
+    }
+  </script>
+</body>
+</html>

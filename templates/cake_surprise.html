@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romantic Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0f0a14;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      aspect-ratio: 16 / 10;
+      min-height: 480px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 107, 139, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #140d1a;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Action Buttons */
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff5e8e, #ff4770);
+      color: #fff;
+      border: none;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 11px 26px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 71, 112, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 71, 112, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <canvas id="stageCanvas"></canvas>
+  </div>
+
+  <div class="controls">
+    <a href="/birthday-note" class="btn">← Back to Note</a>
+    <button type="button" class="btn" onclick="restartScene()">Replay Animation ↻</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("stageCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = 980;
+    let H = 612;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      W = canvas.width;
+      H = canvas.height;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // State Variables
+    let step = 0; // 0: Walking, 1: Boy Talk, 2: Girl Talk, 3: Cut & Fireworks
+    let progress = 0;
+    let boyX = 0;
+    let girlX = 0;
+    let targetBoyX = 0;
+    let targetGirlX = 0;
+    let fireworks = [];
+    let timer = 0;
+
+    class FireworkParticle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 3.5 + 1;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.01;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.04;
+        this.alpha -= this.decay;
+      }
+      draw(ctx) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function addFirework(x, y) {
+      const colors = ["#ff4d6d", "#ffd166", "#4cc9f0", "#ff9ebb", "#ffffff", "#b5179e"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 35; i++) {
+        fireworks.push(new FireworkParticle(x, y, color));
+      }
+    }
+
+    function restartScene() {
+      step = 0;
+      progress = 0;
+      timer = 0;
+      boyX = W * 0.1;
+      girlX = W * 0.9;
+      targetBoyX = W * 0.38;
+      targetGirlX = W * 0.62;
+      fireworks = [];
+    }
+
+    function drawBackground() {
+      // Room Wall Gradient
+      const wallGrad = ctx.createLinearGradient(0, 0, 0, H * 0.76);
+      wallGrad.addColorStop(0, "#231628");
+      wallGrad.addColorStop(1, "#180e1c");
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(0, 0, W, H * 0.76);
+
+      // Floor
+      const floorGrad = ctx.createLinearGradient(0, H * 0.76, 0, H);
+      floorGrad.addColorStop(0, "#4a2a18");
+      floorGrad.addColorStop(1, "#2c170c");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, H * 0.76, W, H * 0.24);
+
+      // Baseboard Trim
+      ctx.fillStyle = "#1e0f07";
+      ctx.fillRect(0, H * 0.75, W, H * 0.015);
+
+      // Draw Windows
+      drawWindow(W * 0.06, H * 0.12, W * 0.22, H * 0.45);
+      drawWindow(W * 0.72, H * 0.12, W * 0.22, H * 0.45);
+
+      // Romantic Banner in Center
+      drawBanner(W * 0.5, H * 0.16);
+
+      // Fairy Lights Wire
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.05);
+      ctx.quadraticCurveTo(W * 0.5, H * 0.12, W, H * 0.05);
+      ctx.stroke();
+
+      // Fairy Light Bulbs Glow
+      for (let i = 1; i <= 12; i++) {
+        const lx = (W / 13) * i;
+        const ly = H * 0.05 + Math.sin((i / 13) * Math.PI) * (H * 0.035);
+        ctx.fillStyle = i % 2 === 0 ? "#ffd166" : "#ff758f";
+        ctx.shadowColor = i % 2 === 0 ? "#ffd166" : "#ff758f";
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function drawWindow(x, y, w, h) {
+      ctx.save();
+      // Night Sky View
+      const skyGrad = ctx.createLinearGradient(x, y, x, y + h);
+      skyGrad.addColorStop(0, "#080c1e");
+      skyGrad.addColorStop(0.7, "#121b3d");
+      skyGrad.addColorStop(1, "#1d2951");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(x, y, w, h);
+
+      // Stars in Window
+      ctx.fillStyle = "#ffffff";
+      const starOffsets = [
+        [0.2, 0.2], [0.7, 0.15], [0.4, 0.35], [0.8, 0.4], [0.15, 0.55]
+      ];
+      starOffsets.forEach(([rx, ry]) => {
+        ctx.globalAlpha = 0.6 + Math.sin(timer * 0.05 + rx * 10) * 0.3;
+        ctx.fillRect(x + w * rx, y + h * ry, 1.8, 1.8);
+      });
+      ctx.globalAlpha = 1;
+
+      // City Skyline Silhouettes
+      ctx.fillStyle = "#090d1f";
+      ctx.fillRect(x + w * 0.05, y + h * 0.65, w * 0.22, h * 0.35);
+      ctx.fillRect(x + w * 0.3, y + h * 0.5, w * 0.25, h * 0.5);
+      ctx.fillRect(x + w * 0.6, y + h * 0.6, w * 0.35, h * 0.4);
+
+      // Window Frame
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(x, y, w, h);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x + w / 2, y);
+      ctx.lineTo(x + w / 2, y + h);
+      ctx.moveTo(x, y + h * 0.5);
+      ctx.lineTo(x + w, y + h * 0.5);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawBanner(cx, cy) {
+      ctx.save();
+      ctx.fillStyle = "#ff4d79";
+      ctx.shadowColor = "rgba(255, 77, 121, 0.4)";
+      ctx.shadowBlur = 15;
+
+      const bw = W * 0.34;
+      const bh = H * 0.09;
+      const bx = cx - bw / 2;
+      const by = cy;
+
+      // Rounded Banner Box
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 14);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Banner Text
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 ${Math.max(16, Math.floor(W * 0.024))}px 'Dancing Script', cursive`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Happy Birthday Bachhe 🎂", cx, by + bh / 2);
+      ctx.restore();
+    }
+
+    function drawTableAndCake() {
+      const cx = W * 0.5;
+      const ty = H * 0.72;
+
+      // Table Top & Legs
+      ctx.fillStyle = "#8d532b";
+      ctx.fillRect(cx - W * 0.12, ty, W * 0.24, H * 0.025);
+      ctx.fillStyle = "#5c3317";
+      ctx.fillRect(cx - W * 0.1, ty + H * 0.025, W * 0.015, H * 0.12);
+      ctx.fillRect(cx + W * 0.085, ty + H * 0.025, W * 0.015, H * 0.12);
+
+      // Cake Stand
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(cx - 30, ty - 6, 60, 6);
+
+      // Multi-Tier Cake
+      ctx.fillStyle = "#ff8fab";
+      ctx.fillRect(cx - 35, ty - 26, 70, 20); // Base Tier
+      ctx.fillStyle = "#fb6f92";
+      ctx.fillRect(cx - 24, ty - 44, 48, 18); // Top Tier
+
+      // Frosting Accent Lines
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(cx - 35, ty - 26, 70, 4);
+      ctx.fillRect(cx - 24, ty - 44, 48, 3);
+
+      // Candles with Flickering Glow
+      const candles = [-12, 0, 12];
+      candles.forEach((offset) => {
+        const lx = cx + offset;
+        const ly = ty - 44;
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(lx - 2, ly - 10, 4, 10);
+
+        // Candle Flame
+        ctx.fillStyle = "#ffb703";
+        ctx.shadowColor = "#ffb703";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(lx, ly - 14 + Math.sin(timer * 0.2) * 1.5, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+    }
+
+    function drawCharacter(x, isBoy, talking, text) {
+      const cy = H * 0.74;
+      ctx.save();
+
+      // Shadow
+      ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+      ctx.beginPath();
+      ctx.ellipse(x, cy, 18, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs
+      ctx.strokeStyle = "#1e1e24";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x - 5, cy - 25);
+      ctx.lineTo(x - 5, cy);
+      ctx.moveTo(x + 5, cy - 25);
+      ctx.lineTo(x + 5, cy);
+      ctx.stroke();
+
+      // Torso / Outfit
+      ctx.fillStyle = isBoy ? "#3a86ff" : "#ff006e";
+      ctx.beginPath();
+      ctx.roundRect(x - 12, cy - 55, 24, 30, 6);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = "#ffdbac";
+      ctx.beginPath();
+      ctx.arc(x, cy - 67, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = isBoy ? "#2b1e16" : "#4a2810";
+      if (isBoy) {
+        ctx.beginPath();
+        ctx.arc(x, cy - 70, 13, Math.PI, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, cy - 69, 14, Math.PI * 0.8, Math.PI * 2.2);
+        ctx.fill();
+      }
+
+      // Dialogue Speech Bubble
+      if (talking && text) {
+        ctx.font = "500 13px 'Poppins', sans-serif";
+        const tw = ctx.measureText(text).width + 20;
+        const bx = x - tw / 2;
+        const by = cy - 110;
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.2)";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw, 28, 8);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Pointer
+        ctx.beginPath();
+        ctx.moveTo(x - 4, by + 28);
+        ctx.lineTo(x + 4, by + 28);
+        ctx.lineTo(x, by + 34);
+        ctx.fill();
+
+        ctx.fillStyle = "#1e1e24";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x, by + 14);
+      }
+
+      ctx.restore();
+    }
+
+    function update() {
+      timer++;
+
+      // Step 0: Walking towards cake
+      if (step === 0) {
+        boyX += (targetBoyX - boyX) * 0.04;
+        girlX += (targetGirlX - girlX) * 0.04;
+
+        if (Math.abs(boyX - targetBoyX) < 2) {
+          step = 1; // Boy starts talking
+          setTimeout(() => { step = 2; }, 2200); // Girl replies
+          setTimeout(() => { step = 3; }, 4400); // Cut Cake & Fireworks
+        }
+      }
+
+      // Step 3: Trigger Fireworks in both windows
+      if (step === 3 && timer % 18 === 0) {
+        const leftWinX = W * 0.06 + Math.random() * (W * 0.22);
+        const leftWinY = H * 0.12 + Math.random() * (H * 0.25);
+        addFirework(leftWinX, leftWinY);
+
+        const rightWinX = W * 0.72 + Math.random() * (W * 0.22);
+        const rightWinY = H * 0.12 + Math.random() * (H * 0.25);
+        addFirework(rightWinX, rightWinY);
+      }
+
+      // Update Firework Particles
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        fireworks[i].update();
+        if (fireworks[i].alpha <= 0) {
+          fireworks.splice(i, 1);
+        }
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, W, H);
+
+      drawBackground();
+      drawTableAndCake();
+
+      // Render Fireworks in Windows
+      fireworks.forEach((fw) => fw.draw(ctx));
+
+      // Characters
+      drawCharacter(boyX, true, step === 1, "Chalo cake cut karte hain 🎂");
+      drawCharacter(girlX, false, step === 2, "Yay! Chalo cut karte hain 😊");
+    }
+
+    function loop() {
+      update();
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    restartScene();
+    loop();
+  </script>
+</body>
+</html>

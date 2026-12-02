@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bachhe ☺️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 6% 24%, rgba(167, 134, 219, 0.36) 0%, rgba(167, 134, 219, 0.14) 22%, transparent 45%),
+        radial-gradient(circle at 92% 78%, rgba(154, 122, 209, 0.28) 0%, rgba(154, 122, 209, 0.1) 24%, transparent 48%),
+        radial-gradient(circle at 88% 15%, rgba(214, 196, 240, 0.28) 0%, transparent 38%),
+        linear-gradient(165deg, #f7f4fa 0%, #f3eff7 52%, #ece6f4 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Paper grain overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(90, 70, 120, 0.045) 0.7px, transparent 0.7px);
+    background-size: 4px 4px;
+    z-index: 1;
+}
+
+/* Side Floral Vines (Phoolon ki bel) */
+.floral-vine {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(90px, 14vw, 160px);
+    height: auto;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.75;
+    filter: drop-shadow(0 4px 8px rgba(111, 92, 163, 0.12));
+}
+
+.vine-left { left: 0; }
+.vine-right { right: 0; transform: translateY(-50%) scaleX(-1); }
+
+/* Decorative Emojis */
+.float-emoji {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+    opacity: 0.78;
+    filter: drop-shadow(0 3px 6px rgba(95, 72, 130, 0.14));
+}
+
+.e-1 { top: 11%; left: 16%; font-size: clamp(22px, 3vw, 34px); transform: rotate(-14deg); }
+.e-2 { top: 14%; right: 18%; font-size: clamp(22px, 3vw, 34px); transform: rotate(15deg); }
+.e-3 { top: 34%; left: 10%; font-size: clamp(20px, 2.7vw, 30px); transform: rotate(-8deg); }
+.e-4 { top: 36%; right: 11%; font-size: clamp(20px, 2.7vw, 30px); transform: rotate(10deg); }
+.e-5 { bottom: 22%; left: 15%; font-size: clamp(22px, 3vw, 34px); transform: rotate(-12deg); }
+.e-6 { bottom: 24%; right: 17%; font-size: clamp(22px, 3vw, 34px); transform: rotate(14deg); }
+
+.screen {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    min-height: 100vh;
+    padding: 36px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.bday-script {
+    font-family: 'Alex Brush', cursive;
+    font-size: clamp(72px, 12.5vw, 152px);
+    font-weight: 400;
+    color: #2f2c33;
+    line-height: 0.96;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(80, 62, 108, 0.08);
+    user-select: none;
+}
+
+.sub-heading {
+    margin-top: clamp(8px, 1.6vw, 16px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Capital 'Bachhe' matching Birthday font */
+.bachhe-script {
+    font-family: 'Alex Brush', cursive;
+    font-size: clamp(68px, 11.5vw, 140px);
+    font-weight: 400;
+    color: #26232c;
+    line-height: 1.02;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 10px rgba(80, 62, 108, 0.08);
+}
+
+.smile-emoji {
+    font-size: clamp(30px, 4.5vw, 52px);
+    line-height: 1;
+    transform: translateY(4px);
+}
+
+.open-btn {
+    margin-top: clamp(24px, 3.8vw, 42px);
+    min-width: clamp(160px, 22vw, 235px);
+    padding: 10px 30px;
+    border-radius: 999px;
+    border: 1.8px solid #6f5ca3;
+    background: #c5b0e8;
+    color: #1e1b26;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(24px, 3.2vw, 34px);
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(111, 92, 163, 0.24);
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.open-btn:hover {
+    background: #b9a1e2;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(111, 92, 163, 0.3);
+}
+
+.open-btn:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .sub-heading { gap: 8px; }
+    .e-3, .e-4 { top: 28%; }
+    .open-btn { padding: 9px 24px; }
+    .floral-vine { width: 75px; opacity: 0.55; }
+}
+</style>
+</head>
+
+<body>
+
+<span class="float-emoji e-1">🌸</span>
+<span class="float-emoji e-2">🦋</span>
+<span class="float-emoji e-3">🧸</span>
+<span class="float-emoji e-4">💜</span>
+<span class="float-emoji e-5">🌷</span>
+<span class="float-emoji e-6">✨</span>
+
+<!-- Left Floral Vine -->
+<svg class="floral-vine vine-left" viewBox="0 0 100 400" fill="none">
+    <path d="M10 0 Q 60 100 20 200 T 40 400" stroke="#a48ec7" stroke-width="3" fill="none"/>
+    <circle cx="35" cy="60" r="10" fill="#cbb7ec"/>
+    <circle cx="25" cy="140" r="12" fill="#bfa5e5"/>
+    <circle cx="45" cy="240" r="11" fill="#d7c7f2"/>
+    <circle cx="30" cy="330" r="10" fill="#cbb7ec"/>
+    <!-- Leaves -->
+    <path d="M35 60 Q 60 50 50 70 Z" fill="#9d86c0"/>
+    <path d="M25 140 Q -5 130 5 150 Z" fill="#9d86c0"/>
+    <path d="M45 240 Q 70 230 60 250 Z" fill="#9d86c0"/>
+</svg>
+
+<!-- Right Floral Vine -->
+<svg class="floral-vine vine-right" viewBox="0 0 100 400" fill="none">
+    <path d="M10 0 Q 60 100 20 200 T 40 400" stroke="#a48ec7" stroke-width="3" fill="none"/>
+    <circle cx="35" cy="60" r="10" fill="#cbb7ec"/>
+    <circle cx="25" cy="140" r="12" fill="#bfa5e5"/>
+    <circle cx="45" cy="240" r="11" fill="#d7c7f2"/>
+    <circle cx="30" cy="330" r="10" fill="#cbb7ec"/>
+    <!-- Leaves -->
+    <path d="M35 60 Q 60 50 50 70 Z" fill="#9d86c0"/>
+    <path d="M25 140 Q -5 130 5 150 Z" fill="#9d86c0"/>
+    <path d="M45 240 Q 70 230 60 250 Z" fill="#9d86c0"/>
+</svg>
+
+<main class="screen">
+    <h1 class="bday-script">Happy Birthday</h1>
+
+    <div class="sub-heading">
+        <span class="bachhe-script">Bachhe</span>
+        <span class="smile-emoji">☺️</span>
+    </div>
+
+    <button class="open-btn" onclick="window.location.href='/next'">
+        Open now
+    </button>
+</main>
+
+</body>
+</html>

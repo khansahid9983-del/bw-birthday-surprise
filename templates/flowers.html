@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowers For My Sweet Chiku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #efe8fa 0%, #e4dbf6 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #2b2338;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .photo-card {
+            background: #f5f1fc;
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: 0 14px 35px rgba(84, 58, 130, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            max-height: 540px;
+            object-fit: cover;
+            border-radius: 18px;
+            background: #ffffff;
+        }
+
+        .letter-card {
+            background: #fbf9fe;
+            border-radius: 26px;
+            padding: 24px;
+            box-shadow: 0 14px 35px rgba(84, 58, 130, 0.14);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .letter-inner {
+            border: 1.5px dashed #c8b8e6;
+            border-radius: 20px;
+            padding: 26px 22px;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .cursive-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            line-height: 1.35;
+            color: #261e33;
+            font-weight: 600;
+        }
+
+        .cursive-text .heading {
+            font-size: 2.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .cursive-text .hand-line {
+            margin-top: 14px;
+            font-size: 2.05rem;
+            display: block;
+        }
+
+        .footer-tagline {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.45rem;
+            color: #6f42c1;
+            margin: 18px 0 14px;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .btn-back {
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: 1.5px solid #9b7cd4;
+            color: #5a379c;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .btn-back:hover {
+            background: #f2ebff;
+            transform: translateY(-2px);
+        }
+
+        .btn-chalo {
+            text-decoration: none;
+            padding: 13px 34px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #7243c8, #592da8);
+            color: #ffffff;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(89, 45, 168, 0.3);
+            transition: all 0.25s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-chalo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(89, 45, 168, 0.38);
+        }
+
+        @media (max-width: 820px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .cursive-text {
+                font-size: 1.75rem;
+            }
+
+            .cursive-text .heading {
+                font-size: 2.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="photo-card">
+            <img src="/assets/images/bouquet.png" alt="Flowers Bouquet">
+        </div>
+
+        <div class="letter-card">
+            <div class="letter-inner">
+                <div class="cursive-text">
+                    <span class="heading">Happy Birthday gudde 😊</span>
+                    Ye phool mere pyare se bachhe ke liye 🥰 i wish ki mera bachha en phool ki trah hamesha hasta khelta rahega 😊 chalo ab enko rakho or mere sath aage chalo
+                    <span class="hand-line">Hath do apna 🤝</span>
+                </div>
+            </div>
+
+            <div class="footer-tagline">Chalo, saath chalte hain... 💜</div>
+
+            <div class="actions">
+                <a href="/next" class="btn-back">← Pick Again</a>
+                <a href="/promises" class="btn-chalo" role="button">chalo</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
