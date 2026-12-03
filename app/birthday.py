@@ -12,6 +12,11 @@ app = Flask(
 )
 
 
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
 @app.route("/assets/<path:filename>")
 def custom_assets(filename):
     return send_from_directory(os.path.join(PROJECT_ROOT, "assets"), filename)
@@ -20,6 +25,16 @@ def custom_assets(filename):
 @app.route("/promises")
 def promises():
     return render_template("promises.html")
+
+
+@app.route("/cake-surprise")
+def cake_surprise():
+    return render_template("cake_surprise.html")
+
+
+@app.route("/flowers")
+def flowers():
+    return render_template("flowers.html")
 
 
 @app.route("/promise/1")
